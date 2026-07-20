@@ -1,4 +1,4 @@
-if (!exists("read_gbd_age")) source("R/helpers.R", echo = FALSE)
+if (!exists("read_gbd_age", inherits = FALSE)) source("R/helpers.R", echo = FALSE)
 
 ids <- cfg$gbd_ids
 g <- data.table::as.data.table(read_any(cfg$paths$gbd_all_age_file))

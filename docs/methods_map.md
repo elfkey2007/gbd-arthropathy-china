@@ -23,3 +23,26 @@
 All disease, measure, metric, sex, age, risk, and location filters use numeric
 GBD identifiers from `config.R`; translated name fields are not used for
 selection.
+
+## Fixed analysis choices
+
+- Historical denominators are annual GBD 2023 population cells for China;
+  projections use UN WPP 2024 cells. No population interpolation or
+  carry-forward is allowed.
+- WPP low, medium, and high fertility variants are demographic scenarios, not
+  uncertainty limits. The medium variant is used for the primary projection.
+- The primary BAPC fit uses 2,000 joint INLA posterior samples per cause; the
+  2014-2023 hindcast uses 1,000. Aggregate intervals are empirical posterior
+  quantiles rather than sums of age-specific marginal limits.
+- Rounded GBD DALY estimates enter BAPC as Poisson pseudo-counts. Projection
+  intervals are conditional on these inputs and do not propagate original GBD
+  draw-level uncertainty.
+- WHO 2000-2025 standardization retains the 0-4 weight with a structural-zero
+  rate because the cause-age extract begins at age 5. Ages 5+ are not
+  renormalized.
+- The age-period sensitivity model is a quasi-Poisson model fitted to
+  2009-2023 data with 2,000 multivariate-normal coefficient draws.
+
+Model settings and checks are written as CSV files under `outputs/tables`.
+These structured files, rather than generated narrative reports, are the audit
+record for a run.

@@ -1,13 +1,4 @@
-options(stringsAsFactors = FALSE)
-
-source("R/00_setup.R", echo = FALSE)
-
-required <- c("data.table", "readxl")
-missing <- required[!vapply(required, requireNamespace, logical(1), quietly = TRUE)]
-if (length(missing)) stop("Missing packages: ", paste(missing, collapse = ", "))
-
-dir.create("outputs/tables", recursive = TRUE, showWarnings = FALSE)
-dir.create("reports", recursive = TRUE, showWarnings = FALSE)
+if (!exists("cfg", inherits = FALSE)) source("R/00_setup.R", echo = FALSE)
 
 wpp_dir <- cfg$paths$wpp_dir
 wpp_files <- list.files(wpp_dir, pattern = "\\.xlsx$", full.names = TRUE)
@@ -120,16 +111,3 @@ summary <- future[, .(
   population_age80plus = sum(population[age_id == 21])
 ), by = .(scenario, sex_id, year)]
 data.table::fwrite(summary, "outputs/tables/wpp2024_scenario_population_summary_v12.csv")
-
-writeLines(c(
-  "# WPP 2024 demographic scenarios used in v12",
-  "",
-  "- Source: user-provided United Nations World Population Prospects 2024 POP/02 workbooks.",
-  "- Scenarios: low-, medium-, and high-fertility variants; these are demographic scenarios, not 95% uncertainty bounds.",
-  "- Population cells are China (CHN), 2024-2050, both sexes/male/female, and five-year age groups.",
-  "- WPP values are in thousands and were converted to persons.",
-  "- GBD age_id 21 (80+) sums WPP ages 80-84, 85-89, 90-94, 95-99, and 100+.",
-  "- No interpolation, extrapolation, or synthetic population values were used."
-), "reports/wpp2024_scenarios_v12.md")
-
-cat("Wrote ", out_path, "\n", sep = "")

@@ -1,3 +1,5 @@
+if (!exists("cfg", inherits = FALSE)) source("R/00_setup.R", echo = FALSE)
+
 read_gbd_age <- function() {
   g <- data.table::fread(cfg$paths$gbd_age_specific_file)
   req <- c("measure_id", "location_id", "sex_id", "age_id", "age_name", "cause_id",

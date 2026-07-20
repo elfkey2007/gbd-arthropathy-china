@@ -1,13 +1,4 @@
-options(stringsAsFactors = FALSE)
-
-source("R/00_setup.R", echo = FALSE)
-
-required <- c("data.table", "ggplot2", "patchwork", "ragg", "scales")
-missing <- required[!vapply(required, requireNamespace, logical(1), quietly = TRUE)]
-if (length(missing)) stop("Missing figure packages: ", paste(missing, collapse = ", "))
-
-dir.create("outputs/figures", recursive = TRUE, showWarnings = FALSE)
-dir.create("outputs/tables", recursive = TRUE, showWarnings = FALSE)
+if (!exists("cfg", inherits = FALSE)) source("R/00_setup.R", echo = FALSE)
 
 cause_labels <- c(`627` = "Rheumatoid arthritis", `628` = "Osteoarthritis", `632` = "Gout")
 cause_levels <- unname(cause_labels)
@@ -61,7 +52,7 @@ save_pub <- function(plot, stem, width_mm = 180, height_mm = 110, dpi = 300) {
   invisible(c(pdf = pdf_path, tiff = tiff_path, preview = png_path))
 }
 
-## Figure 1: GBD age-standardized DALY-rate trends ---------------------------
+# Figure 1: age-standardized DALY-rate trends
 g1 <- data.table::fread(cfg$paths$gbd_all_age_file)
 g1 <- g1[location_id == 6 & measure_id == 2 & metric_id == 3 & age_id == 27 &
            sex_id == 3 & cause_id %in% as.integer(names(cause_labels))]
@@ -82,7 +73,7 @@ p1 <- ggplot2::ggplot(g1, ggplot2::aes(year, val, colour = cause, linetype = cau
   ggplot2::theme(legend.position = "top")
 save_pub(p1, "gbd_fig1_asr_trends_dalys_v13", height_mm = 105)
 
-## Figure 2: age- and sex-specific DALY rates in 2023 ------------------------
+# Figure 2: age- and sex-specific DALY rates in 2023
 g2 <- data.table::fread("outputs/tables/gbd_fig2_age_sex_daly_pattern_2023_source.csv")
 g2 <- g2[sex_id %in% c(1, 2) & cause_id %in% as.integer(names(cause_labels))]
 g2[, `:=`(
@@ -104,7 +95,7 @@ p2 <- ggplot2::ggplot(g2, ggplot2::aes(age_group, daly_rate, group = sex,
                  legend.position = "top")
 save_pub(p2, "gbd_fig2_age_sex_daly_pattern_2023_v13", height_mm = 108)
 
-## Figure 3: Das Gupta decomposition by sex ----------------------------------
+# Figure 3: Das Gupta decomposition by sex
 g3 <- data.table::fread("outputs/tables/gbd_G2_decomposition.csv")
 g3 <- g3[measure_id == 2 & sex_id %in% c(1, 2) & cause_id %in% as.integer(names(cause_labels))]
 g3[, `:=`(
@@ -134,7 +125,7 @@ p3 <- ggplot2::ggplot(g3_long, ggplot2::aes(contribution / 1e6, component,
   ggplot2::theme(legend.position = "top")
 save_pub(p3, "gbd_fig3_das_gupta_decomposition_v13", height_mm = 105)
 
-## Figure 4: observed and auxiliary APC spline-fitted all-age rates ----------
+# Figure 4: observed and auxiliary APC spline-fitted all-age rates
 g4 <- data.table::fread("outputs/tables/gbd_G3_apc_fitted_rates.csv")
 g4[, cause := factor(unname(cause_labels[as.character(cause_id)]), levels = cause_levels)]
 g4_long <- data.table::melt(g4, id.vars = c("cause_id", "cause", "year"),
@@ -153,7 +144,7 @@ p4 <- ggplot2::ggplot(g4_long, ggplot2::aes(year, rate, colour = series, linetyp
   ggplot2::theme(legend.position = "top")
 save_pub(p4, "gbd_fig4_apc_auxiliary_spline_rates_v13", height_mm = 105)
 
-## Figure 5: primary BAPC projections, standardized rates and counts ---------
+# Figure 5: primary BAPC projections, standardized rates and counts
 g5 <- data.table::fread("outputs/tables/gbd_G4_projection_to_2050_v13.csv")
 g5 <- g5[scenario == "medium"]
 g5[, cause := factor(cause, levels = cause_levels)]
@@ -178,7 +169,7 @@ p5 <- p5a / p5b + patchwork::plot_annotation(tag_levels = "A") &
   ggplot2::theme(plot.tag = ggplot2::element_text(face = "bold", size = 9))
 save_pub(p5, "gbd_fig5_bapc_projection_v13", height_mm = 150)
 
-## Supplementary Figure S1: posterior mean-median stability -----------------
+# Supplementary Figure S1: posterior mean-median stability
 pS1 <- ggplot2::ggplot(g5, ggplot2::aes(year)) +
   ggplot2::geom_ribbon(ggplot2::aes(ymin = asr_lower, ymax = asr_upper),
                        fill = "#56B4E9", alpha = 0.22) +
@@ -198,7 +189,7 @@ pS1 <- ggplot2::ggplot(g5, ggplot2::aes(year)) +
   theme_pub() + ggplot2::theme(legend.position = "top")
 save_pub(pS1, "gbd_figS1_bapc_posterior_stability_v13", height_mm = 105)
 
-## Supplementary Figure S2: age-period sensitivity --------------------------
+# Supplementary Figure S2: age-period sensitivity
 sens <- data.table::fread("outputs/tables/gbd_age_period_sensitivity_projection_v13.csv")
 sens[, cause := factor(cause, levels = cause_levels)]
 bapc_future <- g5[year >= 2024, .(cause, year, value = asr_posterior_median)]
@@ -217,7 +208,7 @@ pS2 <- ggplot2::ggplot(s2, ggplot2::aes(year, value, colour = model, linetype = 
   theme_pub() + ggplot2::theme(legend.position = "top")
 save_pub(pS2, "gbd_figS2_projection_model_sensitivity_v13", height_mm = 105)
 
-## Supplementary Figure S3: temporal hindcast -------------------------------
+# Supplementary Figure S3: temporal hindcast
 hind <- data.table::fread("outputs/tables/gbd_bapc_hindcast_2014_2023_v13.csv")
 hind[, cause := factor(cause, levels = cause_levels)]
 pS3 <- ggplot2::ggplot(hind, ggplot2::aes(year, asr_median)) +
@@ -254,5 +245,3 @@ manifest <- data.frame(
 )
 manifest$png_preview <- TRUE
 data.table::fwrite(manifest, "outputs/tables/frontiers_submission_figure_manifest_v13.csv")
-
-cat("Exported eight v13 figure pairs (TIFF + PDF).\n")

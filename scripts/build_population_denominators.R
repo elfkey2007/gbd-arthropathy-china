@@ -1,14 +1,4 @@
-options(stringsAsFactors = FALSE)
-
-source("R/00_setup.R", echo = FALSE)
-
-required <- c("data.table", "readxl")
-missing <- required[!vapply(required, requireNamespace, logical(1), quietly = TRUE)]
-if (length(missing)) stop("Missing packages: ", paste(missing, collapse = ", "))
-
-dir.create("data/derived", recursive = TRUE, showWarnings = FALSE)
-dir.create("outputs/tables", recursive = TRUE, showWarnings = FALSE)
-dir.create("reports", recursive = TRUE, showWarnings = FALSE)
+if (!exists("cfg", inherits = FALSE)) source("R/00_setup.R", echo = FALSE)
 
 gbd_pop_dir <- cfg$paths$gbd_population_dir
 if (!dir.exists(gbd_pop_dir)) {
@@ -182,19 +172,3 @@ overall_qc <- data.frame(
             nrow(future_pop), paste(range(future_pop$year), collapse = "-"), length(unique(future_raw$source_file)))
 )
 write.csv(overall_qc, "outputs/tables/population_denominator_v4_qc.csv", row.names = FALSE)
-
-writeLines(c(
-  "# Population denominator notes",
-  "",
-  "- Historical population: GBD 2023 population CSV files under the user-provided public aggregate folder.",
-  "- Historical filter: location_id 6, measure_id 44, metric_id 1, sex_id 1/2/3, age_id 6:21, years 1990-2023.",
-  "- Future population: United Nations World Population Prospects 2024 Excel files already downloaded by the user.",
-  "- Future filter: China/CHN, medium variant, sex-specific files, years 2024-2050.",
-  "- WPP age 80+ for GBD age_id 21 was computed as 80-84 + 85-89 + 90-94 + 95-99 + 100+.",
-  "- WPP Excel units are thousands; all future populations were multiplied by 1000 to persons.",
-  "- No interpolation or carry-forward population fallback is used."
-), "reports/population_denominator_v4_notes.md")
-
-cat("Wrote ", cfg$paths$historical_population_cache, "\n", sep = "")
-cat("Wrote ", cfg$paths$future_population_medium, "\n", sep = "")
-cat("Wrote population QC tables under outputs/tables\n")

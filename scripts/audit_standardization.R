@@ -1,11 +1,4 @@
-options(stringsAsFactors = FALSE)
-
-source("R/00_setup.R", echo = FALSE)
-
-if (!requireNamespace("data.table", quietly = TRUE)) stop("Missing package: data.table")
-
-dir.create("outputs/tables", recursive = TRUE, showWarnings = FALSE)
-dir.create("reports", recursive = TRUE, showWarnings = FALSE)
+if (!exists("cfg", inherits = FALSE)) source("R/00_setup.R", echo = FALSE)
 
 cause_labels <- c(
   `627` = "Rheumatoid arthritis",
@@ -21,12 +14,8 @@ who_percent_age5plus <- c(
 )
 who_percent_under5 <- 8.86
 who_total_from_rounded_cells <- who_percent_under5 + sum(who_percent_age5plus)
-v12_inflation_factor_constant <-
-  who_total_from_rounded_cells / sum(who_percent_age5plus)
 
-# The full WHO standard includes ages 0-4. The GBD cause-age extract begins at age 5,
-# so ages 0-4 contribute zero to these cause-specific DALY rates but remain in the
-# denominator of the complete standard population.
+# Retain the 0-4 standard weight with a zero rate; the cause extract starts at age 5.
 weight_full_standard <- who_percent_age5plus / who_total_from_rounded_cells
 weight_v12_age5plus <- who_percent_age5plus / sum(who_percent_age5plus)
 
@@ -104,19 +93,3 @@ weight_table <- data.frame(
   source = "WHO World Standard Population 2000-2025; Ahmad et al. (2001)"
 )
 data.table::fwrite(weight_table, "outputs/tables/who_world_standard_weights_full_v13.csv")
-
-report <- c(
-  "# Standardization bridge audit v13",
-  "",
-  sprintf("- Rounded WHO cells sum to %.3f%%; ages 5+ account for %.3f%%.",
-          who_total_from_rounded_cells, sum(who_percent_age5plus)),
-  sprintf("- The v12 5+ renormalization inflated every projection ASR by %.6f.",
-          v12_inflation_factor_constant),
-  "- v13 retains the 0-4 standard-population weight and assigns a structural zero rate because the GBD cause-age grid begins at age 5.",
-  "- The bridge compares independently reconstructed WHO-standardized historical rates with GBD-published age-standardized rates; small residual differences are expected because WHO and GBD standards are not identical.",
-  "",
-  capture.output(print(summary, digits = 5, row.names = FALSE))
-)
-writeLines(report, "reports/gbd_standardization_bridge_v13.md")
-
-cat("Completed full-period standardization bridge audit v13.\n")

@@ -1,4 +1,4 @@
-if (!exists("read_gbd_age")) source("R/helpers.R", echo = FALSE)
+if (!exists("read_gbd_age", inherits = FALSE)) source("R/helpers.R", echo = FALSE)
 
 ids <- cfg$gbd_ids
 g <- data.table::as.data.table(read_gbd_age())
@@ -11,12 +11,14 @@ z <- g[
     sex_id == ids$sex$both &
     age_id %in% 6:21
 ]
-if (!nrow(z)) stop("G3: no age-specific DALY number rows matched configured GBD ids.")
+if (!nrow(z)) stop("No age-specific DALY rows matched the configured GBD IDs.")
 
 pop <- read_gbd_population(age_ids = sort(unique(z$age_id)), years = sort(unique(z$year)),
                            sex_ids = ids$sex$both)
 z <- merge(z, pop, by = c("sex_id", "age_id", "year"), all.x = TRUE)
-if (any(!is.finite(z$population) | z$population <= 0)) stop("G3: population merge failed.")
+if (any(!is.finite(z$population) | z$population <= 0)) {
+  stop("Population denominators are missing or non-positive.")
+}
 
 z[, age_mid := gbd_age_mid(age_name)]
 z[, count := pmax(round(val), 0)]
@@ -62,7 +64,7 @@ fit_cause <- function(cc) {
       break
     }
   }
-  if (is.null(epi_fit)) stop("G3: Epi::apc.fit failed for cause ", cc)
+  if (is.null(epi_fit)) stop("Epi::apc.fit failed for cause_id ", cc)
 
   age_adj <- stats::glm(
     count_glm ~ age_factor + year,

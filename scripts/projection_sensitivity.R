@@ -1,11 +1,5 @@
-options(stringsAsFactors = FALSE)
-
-source("R/00_setup.R", echo = FALSE)
-source("R/helpers.R", echo = FALSE)
-
-required <- c("data.table", "MASS")
-missing <- required[!vapply(required, requireNamespace, logical(1), quietly = TRUE)]
-if (length(missing)) stop("Missing packages: ", paste(missing, collapse = ", "))
+if (!exists("cfg", inherits = FALSE)) source("R/00_setup.R", echo = FALSE)
+if (!exists("read_gbd_age", inherits = FALSE)) source("R/helpers.R", echo = FALSE)
 
 set.seed(20260716)
 n_draws <- 2000L
@@ -89,15 +83,3 @@ compare[, `:=`(
   count_within_twofold = age_period_count / bapc_count > 0.5 & age_period_count / bapc_count < 2
 )]
 data.table::fwrite(compare, "outputs/tables/gbd_projection_model_sensitivity_concordance_v13.csv")
-
-writeLines(c(
-  "# Age-period sensitivity model v13",
-  "",
-  "- Model: age-factor plus linear period quasi-Poisson regression, trained on 2009-2023.",
-  "- Future population: WPP 2024 medium variant.",
-  "- Uncertainty: 2,000 multivariate-normal coefficient draws using the fitted covariance matrix.",
-  "- Aggregation: each draw was summed across age groups for counts and directly standardized with the full WHO 2000-2025 denominator; the 0-4 cause rate was a structural zero and ages 5+ were not renormalized.",
-  "- Purpose: robustness comparison with the primary RW2 BAPC model; it is not a second primary forecast."
-), "reports/gbd_projection_model_sensitivity_v13.md")
-
-cat("Completed v13 age-period projection sensitivity analysis.\n")

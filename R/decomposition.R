@@ -1,4 +1,4 @@
-if (!exists("read_gbd_age")) source("R/helpers.R", echo = FALSE)
+if (!exists("read_gbd_age", inherits = FALSE)) source("R/helpers.R", echo = FALSE)
 
 ids <- cfg$gbd_ids
 g <- read_gbd_age()
@@ -12,14 +12,14 @@ z <- z[
     sex_id %in% c(ids$sex$male, ids$sex$female, ids$sex$both) &
     !(age_id %in% c(ids$age$all_ages, ids$age$age_std))
 ]
-if (!nrow(z)) stop("G2: no age-specific number rows matched configured GBD ids.")
+if (!nrow(z)) stop("No age-specific count rows matched the configured GBD IDs.")
 
 years <- range(z$year, na.rm = TRUE)
 pop <- read_gbd_population(age_ids = unique(z$age_id), years = years, sex_ids = unique(z$sex_id))
 z <- z[year %in% years]
 z <- merge(z, pop, by = c("sex_id", "age_id", "year"), all.x = TRUE)
 if (any(!is.finite(z$population) | z$population <= 0)) {
-  stop("G2: population merge failed for some age/sex/year rows.")
+  stop("Population denominators are missing for some age, sex, and year cells.")
 }
 
 label_cols <- intersect(c("measure_name", "cause_name", "sex_name", "age_name"), names(z))
@@ -65,7 +65,7 @@ out <- do.call(rbind, lapply(seq_len(nrow(groups)), function(i) {
   if (is.null(ans)) return(NULL)
   cbind(as.data.frame(key), ans)
 }))
-if (is.null(out) || !nrow(out)) stop("G2: decomposition produced no rows.")
+if (is.null(out) || !nrow(out)) stop("The decomposition produced no estimates.")
 
 save_tab(out, "gbd_G2_decomposition.csv")
 

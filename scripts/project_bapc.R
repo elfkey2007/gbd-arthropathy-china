@@ -1,14 +1,5 @@
-options(stringsAsFactors = FALSE)
-
-source("R/00_setup.R", echo = FALSE)
-source("R/helpers.R", echo = FALSE)
-
-required <- c("data.table", "BAPC", "INLA")
-missing <- required[!vapply(required, requireNamespace, logical(1), quietly = TRUE)]
-if (length(missing)) stop("Missing packages: ", paste(missing, collapse = ", "))
-
-dir.create("outputs/tables", recursive = TRUE, showWarnings = FALSE)
-dir.create("reports", recursive = TRUE, showWarnings = FALSE)
+if (!exists("cfg", inherits = FALSE)) source("R/00_setup.R", echo = FALSE)
+if (!exists("read_gbd_age", inherits = FALSE)) source("R/helpers.R", echo = FALSE)
 
 set.seed(20260716)
 posterior_draws <- as.integer(Sys.getenv("BAPC_POSTERIOR_DRAWS", "2000"))
@@ -30,20 +21,14 @@ age_labels <- c(
   `18` = "65-69", `19` = "70-74", `20` = "75-79", `21` = "80+"
 )
 
-# WHO World Standard Population 2000-2025. The full standard includes ages
-# 0-4 (8.86%). The cause-age extract begins at age 5, so the 0-4 DALY rate is
-# treated as a structural zero while its standard-population weight remains in
-# the denominator. This avoids the approximately 9.7% inflation caused by
-# renormalizing the remaining ages to sum to one.
+# Keep the 0-4 standard weight; its rate is zero because the cause extract starts at age 5.
 who_percent <- c(8.69, 8.60, 8.47, 8.22, 7.93, 7.61, 7.15, 6.59,
                  6.04, 5.37, 4.55, 3.72, 2.96, 2.21, 1.52,
                  0.91 + 0.44 + 0.15 + 0.04 + 0.005)
 who_under5_percent <- 8.86
 who_full_percent_total <- who_under5_percent + sum(who_percent)
 who_weight <- who_percent / who_full_percent_total
-# BAPC requires its optional internal summary weights to sum to one. Those
-# internal summaries are not used for reported ASRs; joint posterior draws are
-# aggregated below with the full-standard weights in `who_weight`.
+# BAPC's internal weights must sum to one; reported ASRs use `who_weight` below.
 who_weight_internal_bapc <- who_weight / sum(who_weight)
 weight_table <- data.frame(
   age_id = c(1L, 6:21),
@@ -67,7 +52,7 @@ z <- g[
     sex_id == ids$sex$both &
     age_id %in% 6:21
 ]
-if (!nrow(z)) stop("No age-specific DALY number rows matched the v13 projection schema.")
+if (!nrow(z)) stop("No age-specific DALY rows matched the projection schema.")
 z[, cause_name_en := unname(cause_labels[as.character(cause_id)])]
 z[, age_name_en := unname(age_labels[as.character(age_id)])]
 
@@ -382,17 +367,3 @@ scenario_2050 <- primary_table[year == 2050, .(
   asr = asr_posterior_median
 )]
 data.table::fwrite(scenario_2050, "outputs/tables/gbd_projection_wpp_scenarios_2050_v13.csv")
-
-writeLines(c(
-  "# Projection validation report v13",
-  "",
-  paste0("- Primary fit used ", posterior_draws, " joint INLA posterior samples per cause."),
-  paste0("- Hindcast used ", hindcast_draws, " joint posterior samples per cause."),
-  "- Age-standardized projection rates use the full WHO World Standard Population 2000-2025 denominator. The 0-4 weight is retained with a structural-zero cause rate because the GBD cause-age grid begins at age 5; ages 5+ are not renormalized.",
-  "- Aggregate credible intervals are empirical 2.5th and 97.5th percentiles of joint posterior draws, not sums of age-specific marginal quantiles.",
-  "- The 2014-2023 hindcast is an internal temporal validation against held-out GBD central estimates, not validation against an independent surveillance source.",
-  "- Low/medium/high WPP fertility variants were retained only as an analysis-side diagnostic. They are not submitted because they do not materially change 2050 burden for these older-age-concentrated conditions.",
-  "- BAPC treats rounded GBD DALY estimates as Poisson pseudo-counts; intervals are conditional on the GBD central-estimate inputs and do not propagate the original GBD draw-level uncertainty."
-), "reports/gbd_projection_validation_v13.md")
-
-cat("Completed v13 BAPC projection and hindcast validation.\n")

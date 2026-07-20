@@ -1,10 +1,10 @@
-if (!exists("read_gbd_age")) source("R/helpers.R", echo = FALSE)
+if (!exists("read_gbd_age", inherits = FALSE)) source("R/helpers.R", echo = FALSE)
 
 ids <- cfg$gbd_ids
 g <- data.table::as.data.table(read_any(cfg$paths$gbd_all_age_file))
 required <- c("measure_id", "metric_id", "age_id", "sex_id", "cause_id", "year", "val")
 if (!all(required %in% names(g)) || nrow(g) == 0) {
-  stop("G1: gbd_china.csv lacks required numeric id schema.")
+  stop("The all-age GBD file does not contain the required numeric ID fields.")
 }
 
 asr <- g[
@@ -13,7 +13,7 @@ asr <- g[
     cause_id %in% unlist(ids$cause) &
     sex_id %in% c(ids$sex$male, ids$sex$female, ids$sex$both)
 ]
-if (!nrow(asr)) stop("G1: no age-standardized rate rows matched configured ids.")
+if (!nrow(asr)) stop("No age-standardized rate rows matched the configured IDs.")
 
 aapc_one <- function(dat) {
   dat <- dat[order(year)]

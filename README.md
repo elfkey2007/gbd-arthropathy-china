@@ -57,4 +57,6 @@ as 300 dpi LZW-compressed TIFF and vector PDF files.
 ## License and contact
 
 Code is released under the MIT License. Source datasets retain their original
-terms of use. Contact: yujiali, `jiali_jlyu@126.com`.
+terms of use. Contact: Jiali Yu, Central Theater Command General Hospital,
+Wuhan, China; `jiali_jlyu@126.com`; ORCID:
+[`0009-0000-9547-7642`](https://orcid.org/0009-0000-9547-7642).

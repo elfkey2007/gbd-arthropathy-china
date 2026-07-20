@@ -3,8 +3,12 @@ message: "Please cite the associated article and this software release."
 title: "Reproducible analysis of selected arthropathy burden in China"
 type: software
 authors:
-  - family-names: "yujiali"
+  - family-names: "Yu"
+    given-names: "Jiali"
     email: "jiali_jlyu@126.com"
+    affiliation: "Central Theater Command General Hospital, Wuhan, China"
+    orcid: "https://orcid.org/0009-0000-9547-7642"
 version: 1.0.0
 date-released: 2026-07-20
+repository-code: "https://github.com/elfkey2007/gbd-arthropathy-china"
 license: MIT

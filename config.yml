@@ -1,0 +1,40 @@
+seed: 20260716
+
+paths:
+  gbd_all_age_file: data/input/gbd_china.csv
+  gbd_age_specific_file: data/input/gbd_china_agespecific.csv
+  gbd_risk_file: data/input/gbd_china_risk.csv
+  gbd_population_dir: data/input/GBD_population_2023
+  wpp_dir: data/input/WPP2024
+  historical_population_cache: data/derived/pop_china_1990_2023.csv
+  future_population_medium: data/derived/pop_future_china_2024_2050.csv
+  future_population_scenarios: data/derived/pop_future_china_wpp2024_scenarios.csv
+
+gbd_ids:
+  location:
+    china: 6
+  measure:
+    deaths: 1
+    dalys: 2
+    ylds: 3
+    prevalence: 5
+    incidence: 6
+    population: 44
+  metric:
+    number: 1
+    rate: 3
+  age:
+    all_ages: 22
+    age_std: 27
+    modeled: [6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21]
+  sex:
+    male: 1
+    female: 2
+    both: 3
+  cause:
+    rheumatoid_arthritis: 627
+    osteoarthritis: 628
+    gout: 632
+  rei:
+    high_bmi: 108
+    impaired_kidney: 341

@@ -1,0 +1,22 @@
+Type: Project
+Title: Selected Arthropathy Burden in China
+Version: 1.0.0
+Authors@R: person("yujiali", email = "jiali_jlyu@126.com", role = c("aut", "cre"))
+Description: Reproducible GBD 2023 trend, decomposition, age-period-cohort,
+    attribution, projection, validation, sensitivity, and figure workflows for
+    rheumatoid arthritis, osteoarthritis, and gout in China.
+License: MIT
+Encoding: UTF-8
+Depends: R (>= 4.6.0)
+Imports:
+    BAPC,
+    data.table,
+    Epi,
+    ggplot2,
+    INLA,
+    MASS,
+    patchwork,
+    ragg,
+    readxl,
+    scales,
+    tidyr

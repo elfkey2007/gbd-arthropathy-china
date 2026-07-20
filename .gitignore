@@ -1,0 +1,22 @@
+# Source data are not redistributed.
+data/input/*
+!data/input/README.md
+data/derived/*
+!data/derived/.gitkeep
+
+# Generated files.
+outputs/tables/*
+!outputs/tables/.gitkeep
+outputs/figures/*
+!outputs/figures/.gitkeep
+reports/*
+!reports/.gitkeep
+
+# Local R and editor state.
+.Rhistory
+.RData
+.Rproj.user/
+renv/library/
+renv/staging/
+.DS_Store
+Thumbs.db

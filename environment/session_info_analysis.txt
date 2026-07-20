@@ -1,0 +1,62 @@
+ANALYSIS SESSION INFORMATION
+Generated: 2026-07-17 01:18:39 +0800
+R: R version 4.6.0 (2026-04-24 ucrt)
+Platform: x86_64-w64-mingw32
+
+Key package metadata:
+package=data.table; version=1.18.4; built=R 4.6.1; x86_64-w64-mingw32; 2026-07-02 01:07:37 UTC; windows; packaged=2026-05-05 05:46:53 UTC; a00932230
+package=ggplot2; version=4.0.3; built=R 4.6.1; ; 2026-07-02 02:40:06 UTC; windows; packaged=2026-04-21 12:47:29 UTC; thomas
+package=haven; version=2.5.5; built=R 4.6.1; x86_64-w64-mingw32; 2026-06-30 04:55:00 UTC; windows; packaged=2025-05-30 13:09:12 UTC; hadleywickham
+package=Epi; version=2.65; built=R 4.6.1; x86_64-w64-mingw32; 2026-06-30 04:03:54 UTC; windows; packaged=2026-04-14 14:32:55 UTC; BCAR0029
+package=INLA; version=25.10.19; built=R 4.5.1; ; 2025-10-19 19:10:20 UTC; unix; packaged=2025-10-19 19:09:07 UTC; hrue
+package=BAPC; version=0.0.37; built=R 4.6.0; ; 2026-07-04 01:45:30 UTC; windows; packaged=2025-11-12 13:04:15 UTC; rforge
+package=readxl; version=1.5.0; built=R 4.6.1; x86_64-w64-mingw32; 2026-06-30 04:28:25 UTC; windows; packaged=2026-05-16 14:11:44 UTC; jenny
+package=ragg; version=1.5.2; built=R 4.6.1; x86_64-w64-mingw32; 2026-06-30 03:43:50 UTC; windows; packaged=2026-03-16 07:50:17 UTC; thomas
+package=patchwork; version=1.3.2; built=R 4.6.1; ; 2026-06-30 03:43:44 UTC; windows; packaged=2025-08-25 08:14:43 UTC; thomas
+package=knitr; version=1.51; built=R 4.6.1; ; 2026-06-30 02:57:53 UTC; windows; packaged=2025-12-19 15:19:25 UTC; yihui
+
+Full sessionInfo():
+R version 4.6.0 (2026-04-24 ucrt)
+Platform: x86_64-w64-mingw32/x64
+Running under: Windows 11 x64 (build 26200)
+
+Matrix products: default
+  LAPACK version 3.12.1
+
+locale:
+[1] LC_COLLATE=Chinese (Simplified)_China.utf8
+[2] LC_CTYPE=Chinese (Simplified)_China.utf8
+[3] LC_MONETARY=Chinese (Simplified)_China.utf8
+[4] LC_NUMERIC=C
+[5] LC_TIME=Chinese (Simplified)_China.utf8
+
+time zone: Asia/Shanghai
+tzcode source: internal
+
+attached base packages:
+[1] stats     graphics  grDevices utils     datasets  methods   base
+
+loaded via a namespace (and not attached):
+ [1] generics_0.1.4      bitops_1.0-9        class_7.3-23
+ [4] fmesher_0.8.0       KernSmooth_2.23-26  lattice_0.22-9
+ [7] caTools_1.18.3      hms_1.1.4           magrittr_2.0.5
+[10] evaluate_1.0.5      grid_4.6.0          RColorBrewer_1.1-3
+[13] cellranger_1.1.0    plyr_1.8.9          Matrix_1.7-5
+[16] e1071_1.7-17        DBI_1.3.0           survival_3.8-6
+[19] mgcv_1.9-4          scales_1.4.0        fanplot_4.0.1
+[22] textshaping_1.0.5   numDeriv_2016.8-1.1 cli_3.6.6
+[25] rlang_1.2.0         units_1.0-1         INLA_25.10.19
+[28] splines_4.6.0       withr_3.0.3         otel_0.2.0
+[31] Epi_2.65            tools_4.6.0         parallel_4.6.0
+[34] BAPC_0.0.37         dplyr_1.2.1         colorspace_2.1-2
+[37] ggplot2_4.0.3       etm_1.1.2           forcats_1.0.1
+[40] vctrs_0.7.3         R6_2.6.1            zoo_1.8-15
+[43] proxy_0.4-29        lifecycle_1.0.5     classInt_0.4-11
+[46] MASS_7.3-65         ragg_1.5.2          pkgconfig_2.0.3
+[49] pillar_1.11.1       gtable_0.3.6        data.table_1.18.4
+[52] glue_1.8.1          Rcpp_1.1.1-1.1      systemfonts_1.3.2
+[55] sf_1.1-1            xfun_0.59           haven_2.5.5
+[58] tibble_3.3.1        tidyselect_1.2.1    knitr_1.51
+[61] farver_2.1.2        patchwork_1.3.2     nlme_3.1-169
+[64] cmprsk_2.2-12       compiler_4.6.0      S7_0.2.2
+[67] readxl_1.5.0

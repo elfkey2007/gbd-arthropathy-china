@@ -1,5 +1,7 @@
 # Selected arthropathy burden in China: reproducible analysis
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.21452401.svg)](https://doi.org/10.5281/zenodo.21452401)
+
 This repository contains the analysis code for a GBD 2023 study of rheumatoid
 arthritis, osteoarthritis, and gout in China from 1990 to 2023, with projections
 to 2050. It includes trend estimation, age-sex patterns, Das Gupta
@@ -40,6 +42,9 @@ uses 1,000. These can be increased with the `BAPC_POSTERIOR_DRAWS` and
 `BAPC_HINDCAST_DRAWS` environment variables. Outputs are written to
 `outputs/tables`, `outputs/figures`, and `reports`. Final figures are exported
 as 300 dpi LZW-compressed TIFF and vector PDF files.
+
+The exact `v1.0.0` analysis release is permanently archived in Zenodo at
+[doi:10.5281/zenodo.21452401](https://doi.org/10.5281/zenodo.21452401).
 
 ## Reproducibility notes
 

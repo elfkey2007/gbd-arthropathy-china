@@ -10,5 +10,7 @@ authors:
     orcid: "https://orcid.org/0009-0000-9547-7642"
 version: 1.0.0
 date-released: 2026-07-20
+doi: "10.5281/zenodo.21452401"
 repository-code: "https://github.com/elfkey2007/gbd-arthropathy-china"
+repository-artifact: "https://doi.org/10.5281/zenodo.21452401"
 license: MIT
